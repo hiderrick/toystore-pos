@@ -50,3 +50,22 @@ The setup wizard then asks for a region, sales channel and stock location (the s
 > `.env.template` already allows the POS web origin `http://localhost:8081` in `ADMIN_CORS` and `AUTH_CORS`. If you made `.env` earlier, add it there too and restart the backend.
 
 Imported unmodified from [Agilo/medusa-pos-starter@9a3b857](https://github.com/Agilo/medusa-pos-starter/tree/9a3b8571b0d2760a3ab1a897981b5e67d4addcea).
+
+## Testing an in-store sale
+
+With the backend running, from the repo root:
+
+```bash
+node scripts/pos-sale-e2e.mjs
+# different backend or admin user? MEDUSA_URL=http://localhost:9100 ADMIN_EMAIL=... ADMIN_PASSWORD=... node scripts/pos-sale-e2e.mjs
+```
+
+It makes the same admin API calls the POS uses for a sale (guest customer, draft order, add 2 items, complete). It then checks that the order completed in the right sales channel, that inventory was reserved, and that a cash sale can be marked as paid. It exits non-zero on failure. It creates real records, so run it against a dev database only.
+
+## What we found
+
+- ✅ Orders, inventory reservations and sales channels work for in-store sales.
+- ⚠️ **Payments:** the POS has none, so its orders are `not_paid`. The backend's `mark-as-paid` works, so a "Paid in cash" button is a small change. Card readers (Stripe Terminal) would mean building a custom payment provider.
+- ⚠️ **Taxes:** the demo region has no tax rates, so `tax_total` is 0. A US region with the store's sales-tax rate still needs to be set up.
+- ⚠️ **Devices:** the POS targets Expo SDK 54, but current Expo Go is newer. Running it on a phone or tablet needs an SDK upgrade or a dev build.
+- ❌ No receipts, cash drawer or offline mode yet.
