@@ -19,7 +19,7 @@ cd backend && npm install
 cd apps/backend
 cp .env.template .env   # then set DATABASE_URL=postgres://<user>@localhost:5432/toystore_medusa
 npx medusa db:migrate
-npm run seed            # demo products, region, stock location, sales channel
+npx medusa exec ./src/scripts/seed-demo-products.ts   # demo products, region, stock location, sales channel
 npx medusa user -e admin@toystore.local -p supersecret
 npx medusa develop
 ```
