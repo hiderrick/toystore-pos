@@ -11,8 +11,10 @@ import * as z from 'zod/v4';
 
 const normalizeUrl = (url: string): string => {
   if (!url) return url;
-  // Remove http:// or https:// if present
-  return url.replace(/^https?:\/\//, '');
+  // Keep an explicit http:// or https:// scheme (http needed for local dev);
+  // default to https:// when none is given. Strip trailing slashes.
+  const trimmed = url.trim().replace(/\/+$/, '');
+  return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
 };
 
 const validateMedusaUrl = async (url: string): Promise<boolean> => {
@@ -26,7 +28,7 @@ const validateMedusaUrl = async (url: string): Promise<boolean> => {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 5000);
 
-    const response = await fetch(`https://${normalizedUrl}/health`, {
+    const response = await fetch(`${normalizedUrl}/health`, {
       method: 'GET',
       signal: controller.signal,
       credentials: 'omit',
@@ -58,7 +60,7 @@ const loginSchema = z.object({
         if (!url) return false;
 
         try {
-          new URL(`https://${url}`);
+          new URL(url);
         } catch {
           console.error('Invalid URL format');
           return false;
@@ -83,7 +85,7 @@ export default function LoginScreen() {
 
   const handleLogin = async (data: LoginFormData) => {
     setError(null);
-    const fullUrl = `https://${data.medusaUrl}`;
+    const fullUrl = data.medusaUrl;
     try {
       await auth.login(fullUrl, data.email, data.password);
     } catch (err: any) {
