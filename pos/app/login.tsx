@@ -6,7 +6,7 @@ import { LayoutWithKeyboardAvoidingScroll } from '@/components/ui/Layout';
 import { Text } from '@/components/ui/Text';
 import { useAuthCtx } from '@/contexts/auth';
 import React, { useState } from 'react';
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 import * as z from 'zod/v4';
 
 const normalizeUrl = (url: string): string => {
@@ -28,11 +28,28 @@ const validateMedusaUrl = async (url: string): Promise<boolean> => {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 5000);
 
-    const response = await fetch(`${normalizedUrl}/health`, {
-      method: 'GET',
-      signal: controller.signal,
-      credentials: 'omit',
-    });
+    let response: Response;
+    try {
+      response = await fetch(`${normalizedUrl}/health`, {
+        method: 'GET',
+        signal: controller.signal,
+        credentials: 'omit',
+      });
+    } catch (corsOrNetworkError) {
+      // Medusa's /health route sends no CORS headers, so browsers (Expo web)
+      // block reading it. Retry in no-cors mode: an opaque response still
+      // proves the server is reachable; the real login call uses /auth, which
+      // is CORS-enabled via AUTH_CORS.
+      if (Platform.OS !== 'web') throw corsOrNetworkError;
+      const opaque = await fetch(`${normalizedUrl}/health`, {
+        method: 'GET',
+        mode: 'no-cors',
+        signal: controller.signal,
+        credentials: 'omit',
+      });
+      clearTimeout(timeoutId);
+      return opaque.type === 'opaque';
+    }
 
     clearTimeout(timeoutId);
 
