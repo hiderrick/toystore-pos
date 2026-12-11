@@ -1,0 +1,19 @@
+# Dependencies & build output
+node_modules/
+.medusa/
+.expo/
+dist/
+.turbo/
+
+# Secrets / local env (use .env.template instead)
+.env
+.env.*
+!.env.template
+!.env.example
+*.bak
+
+# Logs
+*.log
+
+# OS
+.DS_Store
