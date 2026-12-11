@@ -53,10 +53,11 @@ Imported unmodified from [Agilo/medusa-pos-starter@9a3b857](https://github.com/A
 
 ## Testing an in-store sale
 
-With the backend running:
+With the backend running, from the repo root:
 
 ```bash
 node scripts/pos-sale-e2e.mjs
+# different backend or admin user? MEDUSA_URL=http://localhost:9100 ADMIN_EMAIL=... ADMIN_PASSWORD=... node scripts/pos-sale-e2e.mjs
 ```
 
 It makes the same admin API calls the POS uses for a sale (guest customer, draft order, add 2 items, complete). It then checks that the order completed in the right sales channel, that inventory was reserved, and that a cash sale can be marked as paid. It exits non-zero on failure. It creates real records, so run it against a dev database only.
