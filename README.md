@@ -34,6 +34,8 @@ Admin dashboard: http://localhost:9000/app
 
 ### 2. POS app (Expo), at http://localhost:8081
 
+From the repo root, in a new terminal (keep the backend running):
+
 ```bash
 cd pos && npm ci
 npx expo start --web --port 8081
