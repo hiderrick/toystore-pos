@@ -25,3 +25,12 @@ npx medusa develop
 ```
 
 Admin dashboard: http://localhost:9000/app
+
+### 2. POS app (Expo), at http://localhost:8081
+
+```bash
+cd pos && npm ci
+npx expo start --web --port 8081
+```
+
+Imported unmodified from [Agilo/medusa-pos-starter@9a3b857](https://github.com/Agilo/medusa-pos-starter/tree/9a3b8571b0d2760a3ab1a897981b5e67d4addcea).
