@@ -6,3 +6,22 @@ Testing whether an open-source stack can replace Shopify/Square for a small toy 
 - **Point of sale:** [Agilo Medusa POS starter](https://github.com/Agilo/medusa-pos-starter) (MIT): React Native / Expo POS app
 
 This is a local test setup, not something ready for a real store. The pull requests add it one step at a time.
+
+## Running locally
+
+Requires Node 22+ and PostgreSQL. Redis is optional for local dev.
+
+### 1. Backend (Medusa), at http://localhost:9000
+
+```bash
+createdb toystore_medusa
+cd backend && npm install
+cd apps/backend
+cp .env.template .env   # then set DATABASE_URL=postgres://<user>@localhost:5432/toystore_medusa
+npx medusa db:migrate
+npm run seed            # demo products, region, stock location, sales channel
+npx medusa user -e admin@toystore.local -p supersecret
+npx medusa develop
+```
+
+Admin dashboard: http://localhost:9000/app
