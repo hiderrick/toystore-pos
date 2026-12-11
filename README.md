@@ -41,4 +41,12 @@ cd pos && npm ci
 npx expo start --web --port 8081
 ```
 
+Then open http://localhost:8081 and log in with:
+- **Shop URL:** `http://localhost:9000`
+- **Email / password:** the admin user created above
+
+The setup wizard then asks for a region, sales channel and stock location (the seeded ones work).
+
+> `.env.template` already allows the POS web origin `http://localhost:8081` in `ADMIN_CORS` and `AUTH_CORS`. If you made `.env` earlier, add it there too and restart the backend.
+
 Imported unmodified from [Agilo/medusa-pos-starter@9a3b857](https://github.com/Agilo/medusa-pos-starter/tree/9a3b8571b0d2760a3ab1a897981b5e67d4addcea).
